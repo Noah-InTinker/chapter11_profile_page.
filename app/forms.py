@@ -1,7 +1,15 @@
 
 from flask_wtf import FlaskForm
-from wtforms import StringField, SubmitField, PasswordField, BooleanField, TextAreaField, SelectField
-from wtforms.validators import DataRequired, Length, Email, EqualTo
+from wtforms import StringField, SubmitField, PasswordField, \
+    BooleanField, TextAreaField, SelectField
+from wtforms.validators import DataRequired, Length, Email,\
+    EqualTo
+
+class EditProfileForm(FlaskForm):
+    username = StringField('Username', validators=[DataRequired()])
+    about_me = TextAreaField('About me', validators=[Length(min=0, max=140)])
+    submit = SubmitField('Edit Profile')
+
 
 
 class AddProductForm(FlaskForm):
@@ -13,7 +21,7 @@ class AddProductForm(FlaskForm):
     ])
     submit = SubmitField('Add Product')
     
-    
+ 
 
 class RegisterForm(FlaskForm):
     """Register Form"""
@@ -31,3 +39,10 @@ class LoginForm(FlaskForm):
     password = PasswordField('password', validators=[DataRequired()])
     remember_me = BooleanField('Keep me logged in')
     submit = SubmitField('Login')
+
+
+
+class PostForm(FlaskForm):
+    """Comment form"""
+    body = TextAreaField('Body', validators=[DataRequired()])
+    submit = SubmitField('Post')
